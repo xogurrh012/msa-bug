@@ -17,12 +17,15 @@ public class ProductController {
     }
 
     @PutMapping("/{productId}/decrease")
-    public ResponseEntity<?> decreaseQuantity(@PathVariable("productId") int productId, @RequestBody ProductRequest requestDTO) {
+    public ResponseEntity<?> decreaseQuantity(@PathVariable("productId") int productId,
+            @RequestBody ProductRequest requestDTO) {
         return Resp.ok(productService.decreaseQuantity(productId, requestDTO.quantity(), requestDTO.price()));
     }
 
+    // 보상트랜젝션
     @PutMapping("/{productId}/increase")
-    public ResponseEntity<?> increaseQuantity(@PathVariable("productId") int productId, @RequestBody ProductRequest requestDTO) {
+    public ResponseEntity<?> increaseQuantity(@PathVariable("productId") int productId,
+            @RequestBody ProductRequest requestDTO) {
         return Resp.ok(productService.increaseQuantity(productId, requestDTO.quantity(), requestDTO.price()));
     }
 }

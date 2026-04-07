@@ -16,6 +16,7 @@ public class DeliveryController {
         return Resp.ok(deliveryService.createDelivery(requestDTO.orderId(), requestDTO.address()));
     }
 
+    // 보상트랜잭션
     @GetMapping("/{deliveryId}")
     public ResponseEntity<?> getDelivery(@PathVariable("deliveryId") int deliveryId) {
         return Resp.ok(deliveryService.findById(deliveryId));
